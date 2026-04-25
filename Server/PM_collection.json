@@ -1,0 +1,785 @@
+{
+  "info": {
+    "_postman_id": "9aadf6cb-303f-45c9-8722-188789c6a113",
+    "name": "Node Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42614641"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "pm.collectionVariables.set(\"token\", response.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"Savanna_Harber44@yahoo.com\",\r\n    \"password\":\"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\": \"{{$randomUserName}}\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"123456789\"\r\n    \"role\": \"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/regist",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "regist"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\": \"{{$randomUserName}}\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"123456789\",\r\n    \"role\": \"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/admin/create",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "admin",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "item": [
+        {
+          "name": "get all courses",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\": \"{{$randomUserName}}\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"123456789\",\r\n    \"role\": \"admin\"\r\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/course",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "course"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseName\": \"{{$randomCompanyName}}\",\r\n    \"courseDescription\":\"{{$randomLoremSentence}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/course",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "course"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a course",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseName\": \"{{$randomCompanyName}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/course/69ea99c906e9e0b36a5b65c2",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "course",
+                "69ea99c906e9e0b36a5b65c2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete a course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseName\": \"{{$randomCompanyName}}\",\r\n    \"courseDescription\":\"{{$randomJobDescriptor}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/course/69ea9af20a3942c12195eaa6",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "course",
+                "69ea9af20a3942c12195eaa6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Lesson",
+      "item": [
+        {
+          "name": "get course lessons",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseName\": \"{{$randomCompanyName}}\",\r\n    \"courseDescription\":\"{{$randomJobDescriptor}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/lesson/course/69ea99c906e9e0b36a5b65c2",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "lesson",
+                "course",
+                "69ea99c906e9e0b36a5b65c2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create a lesson",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lessonName\": \"{{$randomCompanyName}}\",\r\n    \"lessonContent\":\"{{$randomLoremSentence}}\",\r\n    \"order\":1,\r\n    \"courseId\":\"69ea99c906e9e0b36a5b65c2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/lesson",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "lesson"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update a lesson",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lessonName\": \"{{$randomCompanyName}}xxxxxx\",\r\n    \"lessonContent\":\"{{$randomLoremSentence}}\",\r\n    \"order\":99,\r\n    \"courseId\":\"69ea99c906e9e0b36a5b65c2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/lesson/69eaa27241d057f25f8eb99c",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "lesson",
+                "69eaa27241d057f25f8eb99c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get lesson by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/lesson/69eaa27241d057f25f8eb99c",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "lesson",
+                "69eaa27241d057f25f8eb99c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a lesson",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/lesson/69eaa27241d057f25f8eb99c",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "lesson",
+                "69eaa27241d057f25f8eb99c"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "item": [
+        {
+          "name": "create a comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lessonId\": \"69eaa628884b15b345a16948\",\r\n    \"commentContent\":\"{{$randomLoremSentence}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/comment",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "comment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get lesson comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/comment/lesson/69eaa628884b15b345a16948",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "comment",
+                "lesson",
+                "69eaa628884b15b345a16948"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update a comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lessonId\": \"69eaa628884b15b345a16948\",\r\n    \"commentContent\":\"{{$randomLoremSentence}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/comment/69eaa8d1d16da21ca955ac21",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "comment",
+                "69eaa8d1d16da21ca955ac21"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete a comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lessonId\": \"69eaa628884b15b345a16948\",\r\n    \"commentContent\":\"{{$randomLoremSentence}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/comment/69eaa8d1d16da21ca955ac21",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "comment",
+                "69eaa8d1d16da21ca955ac21"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Enrollment",
+      "item": [
+        {
+          "name": "enroll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseId\": \"69ea99d706e9e0b36a5b65c3\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/enrollment",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "enrollment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "my enrolls",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/enrollment/my",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "enrollment",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get course enrollments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/enrollment/course/69ea99c906e9e0b36a5b65c2",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "enrollment",
+                "course",
+                "69ea99c906e9e0b36a5b65c2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unenroll from course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/enrollment/69ea99c906e9e0b36a5b65c2",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "enrollment",
+                "69ea99c906e9e0b36a5b65c2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rate",
+      "item": [
+        {
+          "name": "get course rate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/rate/course/69ea99d706e9e0b36a5b65c3",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "rate",
+                "course",
+                "69ea99d706e9e0b36a5b65c3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "rate a course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"courseId\":\"69ea99d706e9e0b36a5b65c3\",\r\n    \"rate\":5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/rate/",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "rate",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update a rate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"rate\":1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/rate/69eaba91532b090a97008a61",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "rate",
+                "69eaba91532b090a97008a61"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete a rate",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/rate/69eaba91532b090a97008a61",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "rate",
+                "69eaba91532b090a97008a61"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
